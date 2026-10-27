@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Ambienti virtuali
+.venv/
+venv/
+
+# Cache dei problemi compilati da PyCUTEst
+pycutest_cache/
+pycutest_cache_holder/
+
+# Impostazioni locali degli strumenti
+.claude/
+
+# Risultati degli esperimenti (generati da main.py)
+results/
+
+# Immagini e dati generati
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.csv
