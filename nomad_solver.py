@@ -1,7 +1,7 @@
 from __future__ import annotations
 import numpy as np
 from typing import Callable
-from FD_PALS import AlgorithmResult
+from PAFiD_LS import AlgorithmResult
 from config import NOMAD_PARAMS, RANDOM_SEED
 import PyNomad
 

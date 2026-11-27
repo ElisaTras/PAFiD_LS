@@ -6,6 +6,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# MODIFICA: formatter per etichette 1, 2, 4, ... sull'asse log2 dei performance profile
+from matplotlib.ticker import FormatStrFormatter
 
 from experiment_record import ExperimentRecord
 from config import PERFORMANCE_PROFILE_PARAMS
@@ -13,9 +15,10 @@ from config import PERFORMANCE_PROFILE_PARAMS
 ACCURACIES: list[float] = PERFORMANCE_PROFILE_PARAMS["accuracies"]
 R_MAX: float = PERFORMANCE_PROFILE_PARAMS["r_max"]
 ALPHA_MAX: float = PERFORMANCE_PROFILE_PARAMS["alpha_max"]
+ALPHA_NUM_POINTS: int = PERFORMANCE_PROFILE_PARAMS["alpha_num_points"]
 
 SOLVER_STYLES: dict[str, dict] = {
-    "FD-PALS":      {"color": "#000fb7", "ls": "-",  "lw": 2.2, "marker": "o"},
+    "PAFiD-LS":     {"color": "#000fb7", "ls": "-",  "lw": 2.2, "marker": "o"},
     "NOMAD":        {"color": "#fa0202", "ls": ":",  "lw": 2.0, "marker": "s"},
 }
 
@@ -68,7 +71,9 @@ def compute_performance_profile(records: list[ExperimentRecord],
             else:
                 ratios[s].append(c / min_cost)
 
-    alpha = np.linspace(1.0, R_MAX, 500)
+    # MODIFICA: griglia geometrica (punti uniformi su asse log) invece di lineare
+    # alpha = np.linspace(1.0, R_MAX, 500)
+    alpha = np.geomspace(1.0, R_MAX, ALPHA_NUM_POINTS)
     return {s: (alpha, np.array([np.mean(np.array(ratios[s]) <= a) for a in alpha]))
             for s in solvers}
 
@@ -82,7 +87,11 @@ def plot_performance_profiles(profiles: dict[str, tuple[np.ndarray, np.ndarray]]
         ax.step(alpha, rho, where="post", label=solver, color=st["color"],
                 linestyle=st["ls"], linewidth=st["lw"], marker=st["marker"],
                 markevery=50, markersize=5)
-    ax.set_xlabel(r"Performance ratio, $\alpha$", fontsize=12)
+    # MODIFICA: asse x in scala logaritmica base 2 (Dolan-Moré)
+    # ax.set_xlabel(r"Performance ratio, $\alpha$", fontsize=12)
+    ax.set_xscale("log", base=2)
+    ax.xaxis.set_major_formatter(FormatStrFormatter("%g"))
+    ax.set_xlabel(r"Performance ratio, $\alpha$ (log scale)", fontsize=12)
     ax.set_title(rf"$\tau = 10^{{{round(np.log10(tau_acc))}}}$", fontsize=11)
     ax.set_xlim(1.0, R_MAX)
     ax.set_ylim(0.0, 1.05)
@@ -101,7 +110,7 @@ def compute_data_profile(records: list[ExperimentRecord],
     n_of: dict[tuple, int] = {(r.problem_name, r.g_name): r.n for r in records}
     n_probs = len(problem_keys)
 
-    alpha = np.linspace(0.0, ALPHA_MAX, PERFORMANCE_PROFILE_PARAMS["alpha_num_points"])
+    alpha = np.linspace(0.0, ALPHA_MAX, ALPHA_NUM_POINTS)
     profiles = {}
     for s in solvers:
         norm_costs = [cost.get((pname, gname, s)) / (n_of[(pname, gname)] + 1)
@@ -140,10 +149,10 @@ def generate_profiles(records: list[ExperimentRecord],
         tag = f"{tau_acc:.0e}"
         pp = compute_performance_profile(records, tau_acc)
         plot_performance_profiles(
-            pp, os.path.join(out_dir, f"pp_acc{tag}.jpg"), tau_acc)
+            pp, os.path.join(out_dir, f"pp_acc{tag}.pdf"), tau_acc)
         dp = compute_data_profile(records, tau_acc)
         plot_data_profiles(
-            dp, os.path.join(out_dir, f"dp_acc{tag}.jpg"), tau_acc)
+            dp, os.path.join(out_dir, f"dp_acc{tag}.pdf"), tau_acc)
 
 
 def run_analysis(records: list[ExperimentRecord],

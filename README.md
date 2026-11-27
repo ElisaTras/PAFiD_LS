@@ -1,4 +1,4 @@
-# FD-PALS
+# PAFiD-LS
 
 This repository contains the Python code used to produce the numerical
 experiments of the paper
@@ -7,7 +7,7 @@ experiments of the paper
 > [Authors]
 > [Journal / arXiv identifier, year]
 
-FD-PALS is a derivative-free proximal gradient method for composite problems
+PAFiD-LS is a derivative-free proximal gradient method for composite problems
 of the form
 
 $$\min_{x \in \mathbb{R}^n} \; F(x) = f(x) + g(x),$$
@@ -16,12 +16,12 @@ where $f$ is smooth but only available through function evaluations and $g$ is
 convex, possibly nonsmooth, with an easily computable proximal operator. The
 gradient of $f$ is approximated by forward finite differences, and the step is
 computed by a line search along the proximal direction. The code compares
-FD-PALS with the direct-search solver [NOMAD](https://github.com/bbopt/nomad)
+PAFiD-LS with the direct-search solver [NOMAD](https://github.com/bbopt/nomad)
 on a benchmark of CUTEst problems.
 
 ## Method
 
-At iteration $k$, given the finite-difference step $h$, FD-PALS
+At iteration $k$, given the finite-difference step $h$, PAFiD-LS
 
 1. computes the forward-difference approximation $d$ of $\nabla f(x_k)$;
 2. computes the proximal point
@@ -89,7 +89,7 @@ defaults to `~/cutest_cache`.
 python main.py
 ```
 
-runs FD-PALS and NOMAD on all 225 instances and produces the performance and
+runs PAFiD-LS and NOMAD on all 225 instances and produces the performance and
 data profiles. Both solvers have the same budget of `MAX_FEV = 10000` function
 evaluations, where each evaluation of $f$ or of $F$ counts as one. All settings
 (budget, algorithm parameters, $g$ variants and weights, profile accuracies)
@@ -120,7 +120,7 @@ $\kappa = \text{evaluations} / (n + 1)$.
 
 In `summary.csv`, `final_p_norm`, `final_rho` and `final_lambda_min` are
 $\|p\|$, the finite-difference step and the minimum line-search step of the
-last inner iteration of FD-PALS. They are not defined for NOMAD.
+last inner iteration of PAFiD-LS. They are not defined for NOMAD.
 
 ## Repository structure
 
@@ -128,7 +128,7 @@ last inner iteration of FD-PALS. They are not defined for NOMAD.
 |------|---------|
 | `main.py` | Entry point: runs the experiments and the analysis |
 | `config.py` | All experimental settings |
-| `FD_PALS.py` | The FD-PALS algorithm |
+| `PAFiD_LS.py` | The PAFiD-LS algorithm |
 | `nomad_solver.py` | NOMAD interface |
 | `problems.py` | CUTEst test problems |
 | `g_functions.py` | Nonsmooth terms $g$ and their proximal operators |
@@ -142,7 +142,7 @@ last inner iteration of FD-PALS. They are not defined for NOMAD.
 If you use this code, please cite
 
 ```bibtex
-@article{FDPALS,
+@article{PAFiDLS,
   title   = {[Paper title]},
   author  = {[Authors]},
   journal = {[Journal]},

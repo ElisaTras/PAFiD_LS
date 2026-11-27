@@ -6,7 +6,7 @@ from experiment_record import ExperimentRecord
 from config import ALG_PARAMS, NOMAD_PARAMS, RANDOM_SEED
 from problems import ProblemWrapper
 from g_functions import build_g_variants, GFunction
-from FD_PALS import fd_pals, AlgorithmResult
+from PAFiD_LS import pafid_ls, AlgorithmResult
 from nomad_solver import run_nomad
 
 
@@ -21,8 +21,8 @@ def _run_single(prob:    ProblemWrapper,
         return prob.f(x) + gf.g(x)
 
     runners = [
-        ("FD-PALS",
-         lambda: fd_pals(prob.f, gf.g, gf.prox, x0, max_fev),
+        ("PAFiD-LS",
+         lambda: pafid_ls(prob.f, gf.g, gf.prox, x0, max_fev),
          {**ALG_PARAMS, "max_fev": max_fev}),
         ("NOMAD",
          lambda: run_nomad(F_composite, x0, max_fev),
@@ -32,8 +32,18 @@ def _run_single(prob:    ProblemWrapper,
     records = []
     for name, run, params in runners:
         t0 = time.perf_counter()
-        res: AlgorithmResult = run()
-        
+        try:
+            res: AlgorithmResult = run()
+        except Exception as exc:
+            # run fallito: registrato con F_opt = nan (non risolto nei profili)
+            msg = f"ERRORE: {type(exc).__name__}: {exc}"
+            print(f"  [FAIL] {prob.name} {g_name} {name}: {msg}")
+            res = AlgorithmResult(
+                x_opt=x0.copy(), F_opt=np.nan, n_iter=0,
+                n_f_calls=0, n_F_calls=0, total_evals=0,
+                converged=False, budget_reached=False, msg=msg,
+            )
+
         records.append(ExperimentRecord(
             problem_name     = prob.name,
             n                = prob.n,

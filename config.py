@@ -50,8 +50,8 @@ def get_weights(g_name: str) -> list[float]:
 
 PERFORMANCE_PROFILE_PARAMS = {
     "accuracies": [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8],
-    "r_max": 100.0,
-    "alpha_max": 500.0,
+    "r_max": 512.0,
+    "alpha_max": 1000.0,
     "alpha_num_points": 1000,
     "profile_dpi": 150,
 }
