@@ -10,9 +10,6 @@ venv/
 pycutest_cache/
 pycutest_cache_holder/
 
-# Impostazioni locali degli strumenti
-.claude/
-
 # Risultati degli esperimenti (generati da main.py)
 results/
 

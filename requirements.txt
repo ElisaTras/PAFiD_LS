@@ -1,0 +1,7 @@
+# Python packages used for the experiments of the paper (Python 3.14.6).
+# PyCUTEst also needs CUTEst, SIFDecode and MASTSIF: see the README.
+numpy==2.5.4
+pandas==3.0.5
+matplotlib==3.11.1
+pycutest==1.8.2
+PyNomadBBO==4.6.0
