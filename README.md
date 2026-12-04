@@ -6,7 +6,7 @@ Proximal adaptive finite-difference method with line search.
 
 Implementation of the PAFiD-LS method proposed in
 
-> Matteo Lapucci, Marco Sciandrone, Elisa Trasatti, *A Derivative-Free Proximal Gradient Method with Adaptive Finite-Difference Control*, [Journal / arXiv identifier], 2026.
+> Matteo Lapucci, Marco Sciandrone, Elisa Trasatti, *A Derivative-Free Proximal Gradient Method with Adaptive Finite-Difference Control*, [arXiv:2612.05823v1](https://arxiv.org/abs/2612.05823v1), 2026.
 
 PAFiD-LS is designed to find stationary points of problems of the form
 
@@ -34,11 +34,14 @@ If you have used our code for research purposes, please cite the publication
 mentioned above. We provide the BibTeX entry:
 
 ```bibtex
-@article{PAFiDLS,
-  title   = {A Derivative-Free Proximal Gradient Method with Adaptive Finite-Difference Control},
-  author  = {Matteo Lapucci, Marco Sciandrone, Elisa Trasatti},
-  journal = {[Journal]},
-  year    = {2026}
+@misc{lapucci2026derivativefreeproximalgradientmethod,
+      title={A Derivative-Free Proximal Gradient Method with Adaptive Finite-Difference Control}, 
+      author={Matteo Lapucci and Marco Sciandrone and Elisa Trasatti},
+      year={2026},
+      eprint={2612.05823},
+      archivePrefix={arXiv},
+      primaryClass={math.OC},
+      url={https://arxiv.org/abs/2612.05823}, 
 }
 ```
 
